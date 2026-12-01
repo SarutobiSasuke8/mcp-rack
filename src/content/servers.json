@@ -62,26 +62,27 @@
     "package": {
       "kind": "npm",
       "name": "@sarutobi-sasuke/jobscout-mcp",
-      "version": "0.2.1"
+      "version": "0.3.0"
     },
     "registry": "io.github.SarutobiSasuke8/jobscout-mcp",
     "status": "beta",
     "license": "Apache-2.0",
     "repo": "https://github.com/SarutobiSasuke8/jobscout-mcp",
     "docs": "https://github.com/SarutobiSasuke8/jobscout-mcp#readme",
-    "install": "claude mcp add jobscout -- npx -y @sarutobi-sasuke/jobscout-mcp",
+    "install": "claude mcp add jobscout -- npx -y @sarutobi-sasuke/jobscout-mcp@0.3.0",
     "tags": [
       "jobs",
       "careers",
       "search"
     ],
     "order": 2,
-    "reviewedAt": "2026-10-01",
+    "reviewedAt": "2026-12-01",
     "review": {
-      "kind": "metadata",
-      "summary": "Published package remains 0.2.1. Main includes unreleased We Work Remotely and RemoteOK adapters. Provider reliability and installation evidence are still needed before a stable release.",
+      "kind": "runtime",
+      "summary": "Installed the npm 0.3.0 release on Windows. The stdio check classified two example jobs, kept the source link in a briefing and rejected an over-limit search. The fixtures ran offline. Live job-board coverage needs a separate check.",
       "evidence": [
-        "https://github.com/SarutobiSasuke8/jobscout-mcp/tree/5941653"
+        "https://github.com/SarutobiSasuke8/mcp-rack/blob/main/release-check/jobscout/receipt.windows.json",
+        "https://github.com/SarutobiSasuke8/jobscout-mcp/tree/7870e83bb31f6d7792bd91bdf145c7b15f2b6ae2"
       ]
     },
     "hosted": {

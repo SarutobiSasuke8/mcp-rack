@@ -1,0 +1,36 @@
+name: MCP Rack release check
+description: Check a locked npm stdio server with its maker's fixture and write a dated JSON receipt.
+inputs:
+  fixture:
+    description: Path to the directory containing the package lock and suite.json.
+    required: true
+  receipt:
+    description: Output path in the caller's checkout.
+    default: rack-release-receipt.json
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: '22.22.1'
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      with:
+        repository: SarutobiSasuke8/mcp-eval-harness
+        ref: f297c7abe6be7e13402893c5703769c2ed2ab52d
+        path: .rack-eval-harness
+        persist-credentials: false
+    - name: Install locked client and released target
+      shell: bash
+      env:
+        FIXTURE: ${{ inputs.fixture }}
+      run: |
+        npm ci --prefix .rack-eval-harness --ignore-scripts --no-audit --no-fund
+        npm --prefix .rack-eval-harness run build:package
+        npm ci --prefix "$FIXTURE" --ignore-scripts --no-audit --no-fund
+    - name: Exercise the released binary
+      shell: bash
+      env:
+        RACK_ACTION: ${{ github.action_path }}
+        FIXTURE: ${{ inputs.fixture }}
+        RECEIPT: ${{ inputs.receipt }}
+      run: node "$RACK_ACTION/run.mjs" "$FIXTURE" .rack-eval-harness "$RECEIPT"

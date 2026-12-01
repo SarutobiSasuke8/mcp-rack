@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "JobScout offline release workflows",
+  "contracts": [
+    {
+      "name": "discover classification and briefing tools",
+      "expect_tools": [
+        "jobscout_classify_jobs",
+        "jobscout_briefing",
+        "jobscout_search_jobs"
+      ]
+    },
+    {
+      "name": "classify a technical and an unrelated listing",
+      "tool": "jobscout_classify_jobs",
+      "input": {
+        "jobs": [
+          {
+            "title": "Senior Solidity Engineer",
+            "company": "Example Labs",
+            "location": "Remote",
+            "description": "Build smart contracts on EVM chains. Experience with LLM agents is a plus.",
+            "tags": [
+              "web3",
+              "ai"
+            ]
+          },
+          {
+            "title": "Staff Nurse",
+            "company": "Example Hospital",
+            "location": "Dublin",
+            "description": "Ward-based nursing role.",
+            "tags": []
+          }
+        ]
+      },
+      "assert": {
+        "golden": "classify.golden.json"
+      }
+    },
+    {
+      "name": "build a briefing with its canonical job link",
+      "tool": "jobscout_briefing",
+      "input": {
+        "jobs": [
+          {
+            "id": "1111111111111111111111111111111111111111111111111111111111111111",
+            "title": "Platform Engineer",
+            "company": "Example Labs",
+            "location": "Remote, EU",
+            "remote": true,
+            "date_posted": "2026-10-01",
+            "canonical_url": "https://example.com/jobs/platform-engineer",
+            "tags": [
+              "typescript"
+            ],
+            "provenance": [
+              {
+                "provider": "example",
+                "discovery_url": "https://example.com/board/1",
+                "captured_at": "2026-10-01T09:00:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "golden": "briefing.golden.json"
+      }
+    },
+    {
+      "name": "reject an over-limit search before contacting providers",
+      "tool": "jobscout_search_jobs",
+      "input": {
+        "query": "nurse dublin",
+        "limit": 9999
+      },
+      "assert": {
+        "is_error": true,
+        "error_message": "limit"
+      }
+    }
+  ]
+}
