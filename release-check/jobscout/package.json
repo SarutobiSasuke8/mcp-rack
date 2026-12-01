@@ -1,0 +1,10 @@
+{
+  "name": "jobscout-release-check",
+  "private": true,
+  "dependencies": {
+    "@sarutobi-sasuke/jobscout-mcp": "0.3.0"
+  },
+  "rackCheck": {
+    "bin": "jobscout-mcp"
+  }
+}
