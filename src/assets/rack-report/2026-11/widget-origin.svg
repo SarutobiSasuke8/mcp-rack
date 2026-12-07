@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title">
+<title id="title">What changes when ChatGPT moves a widget to a generated origin</title>
+<rect width="960" height="352" rx="14" fill="#eff3ed"/>
+<text x="36" y="54" fill="#101918" font-family="system-ui,sans-serif" font-size="32" font-weight="700">What depends on the widget origin?</text>
+<rect x="36" y="93" width="386" height="86" rx="9" fill="#faf8f4" stroke="#719586"/>
+<rect x="509" y="93" width="415" height="86" rx="9" fill="#356958"/>
+<rect x="509" y="216" width="189" height="100" rx="9" fill="#c5d9cd"/>
+<rect x="716" y="216" width="208" height="100" rx="9" fill="#c5d9cd"/>
+<g font-family="system-ui,sans-serif" font-weight="650" font-size="25">
+<text x="56" y="145" fill="#101918">Configured MCP server URL</text>
+<text x="530" y="145" fill="#faf8f4">Generated widget origin</text>
+<text x="528" y="260" fill="#101918">Storage</text>
+<text x="735" y="260" fill="#101918">Allowlists</text>
+</g>
+<g fill="#2b5d4d" font-family="system-ui,sans-serif" font-size="20">
+<text x="528" y="291">Local browser data</text><text x="735" y="291">APIs, embedded pages</text>
+</g>
+<path d="M440 136h52m-9-9 9 9-9 9m233 34v19m-113 18v-18h217v18" fill="none" stroke="#356958" stroke-width="2.5"/>
+</svg>
