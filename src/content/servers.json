@@ -476,14 +476,24 @@
     ],
     "lang": "Python",
     "transport": "local stdio",
-    "package": { "kind": "pypi", "name": "aseprite-agent-mcp", "version": "0.3.0" },
+    "package": {
+      "kind": "pypi",
+      "name": "aseprite-agent-mcp",
+      "version": "0.3.0"
+    },
     "registry": "io.github.SarutobiSasuke8/aseprite-agent-mcp",
     "status": "alpha",
     "license": "MIT",
     "repo": "https://github.com/SarutobiSasuke8/aseprite-agent-mcp",
     "docs": "https://github.com/SarutobiSasuke8/aseprite-agent-mcp#readme",
     "install": "claude mcp add aseprite -- uvx aseprite-agent-mcp",
-    "tags": ["aseprite", "pixel-art", "animation", "game-dev", "local"],
+    "tags": [
+      "aseprite",
+      "pixel-art",
+      "animation",
+      "game-dev",
+      "local"
+    ],
     "order": 12,
     "reviewedAt": "2026-10-16",
     "review": {
@@ -632,9 +642,15 @@
     "docs": "https://github.com/SarutobiSasuke8/lmms-mcp/tree/v0.7.0#readme",
     "install": "claude mcp add lmms -- npx -y https://github.com/SarutobiSasuke8/lmms-mcp/archive/refs/tags/v0.7.0.tar.gz",
     "installNote": "Set LMMS_WORKSPACE in your MCP client to a directory for trusted projects and renders. See the README for Windows setup.",
-    "tags": ["music", "audio", "lmms", "game-audio", "windows"],
+    "tags": [
+      "music",
+      "audio",
+      "lmms",
+      "game-audio",
+      "windows"
+    ],
     "order": 16
-  },
+  },
   {
     "id": "reaper-mcp",
     "slug": "reaper-mcp",
@@ -672,5 +688,50 @@
       "windows"
     ],
     "order": 17
+  },
+  {
+    "id": "blender-agent-mcp",
+    "slug": "blender-agent-mcp",
+    "name": "blender-agent-mcp",
+    "tagline": "Revise static Blender game props, export GLB and check what Godot actually loads.",
+    "summary": "A local MCP server for Blender game props on Windows. Revise a trusted model while protecting the parts you choose, build simple static props, then export GLB and load it in Godot. Each run writes a new folder with editable Blender files, previews and a report, so you can compare revisions against triangle, surface and size budgets.",
+    "highlights": [
+      "Revises trusted props and rejects changes to protected material slots before export",
+      "Builds static chests, market stalls, handcarts and lanterns, fitted to optional silhouette references",
+      "Finishes materials and builds a standalone Godot scene with static collision and guarded levels of detail",
+      "Reviews up to 4 revisions against triangle, surface and size budgets, and lines up 2 to 4 exports on a metre grid"
+    ],
+    "limitations": [
+      "Static props and defined operations only. It cannot sculpt characters, edit your open Blender session or place objects in a game project.",
+      "Install Blender and Godot separately. Tested on Windows with Node.js 22.22.1, Blender 5.2.3 LTS and Godot 4.7.2.",
+      "Visual approval stays with the artist."
+    ],
+    "lang": "JavaScript",
+    "transport": "stdio",
+    "package": null,
+    "registry": null,
+    "status": "alpha",
+    "license": "MIT",
+    "repo": "https://github.com/SarutobiSasuke8/blender-agent-mcp",
+    "docs": "https://github.com/SarutobiSasuke8/blender-agent-mcp/tree/v1.3.0#readme",
+    "install": "claude mcp add blender_agent -e \"BLENDER_EXE=C:/Program Files/Blender Foundation/Blender 5.2/blender.exe\" -e \"GODOT_EXE=C:/Tools/Godot/godot.exe\" -e \"BLENDER_OUTPUT=C:/Art/PrivateOutput\" -- node C:/Tools/blender-agent-mcp/src/stdio.mjs",
+    "installNote": "Clone the v1.3.0 release, run npm ci --ignore-scripts and create the output folder first. Add ALLOW_WRITES=1 to build revisions; without it only discovery and viewing are available.",
+    "tags": [
+      "3d",
+      "blender",
+      "godot",
+      "game-dev",
+      "windows"
+    ],
+    "order": 18,
+    "reviewedAt": "2026-12-14",
+    "review": {
+      "kind": "runtime",
+      "summary": "Ran the v1.3.0 source on Windows with Blender 5.2.3 LTS and Godot 4.7.2. The 13 unit tests and the full real-process check passed, including 4 rejected changes to protected material values before export. Visual quality was not judged.",
+      "evidence": [
+        "https://github.com/SarutobiSasuke8/blender-agent-mcp/releases/tag/v1.3.0",
+        "https://github.com/SarutobiSasuke8/blender-agent-mcp/tree/2dfd100da6d9c034188f7f71bb3da06695eff22a"
+      ]
+    }
   }
 ]
