@@ -655,30 +655,32 @@
     "id": "reaper-mcp",
     "slug": "reaper-mcp",
     "name": "reaper-mcp",
-    "tagline": "Compose and revise MIDI performances in REAPER and render them to WAV.",
-    "summary": "A local MCP server for REAPER on Windows. Create MIDI tracks, insert configured instruments, edit notes and controller data, and render a selected beat range to compare revisions. Offline tools can read and write a limited subset of REAPER projects and measure WAV renders.",
+    "tagline": "Compose, revise, measure and render MIDI performances in REAPER on Windows.",
+    "summary": "A local MCP server for REAPER on Windows. Create and edit MIDI tracks, instruments, controller data and effects in a live session, render a mix or beat range, and measure the result. Offline tools read and write REAPER projects, check a finished piece against its render and cut loop packs that repeat without a click.",
     "highlights": [
-      "Live MIDI composition and editing, including controller ramps and named keyswitch articulations",
-      "Native project save and reopen, plus isolated mix and beat-range renders",
-      "Offline MIDI and WAV import, mix, stem and region renders, and WAV measurements"
+      "Live MIDI composition and editing with controller ramps, keyswitch articulations, effects, automation and guarded undo",
+      "Finish checks on a saved project and its WAV: dead air at the loop point, buried melody, flat sections and more",
+      "Loop-pack export that cuts one render into click-free loops, with tempo, root note and loop points in each file",
+      "WAV checks for loudness, low-end mono safety, stereo width, clipping, true peak and dropouts",
+      "Lead performance pass, single-bar melody auditions and bundled workflow skills"
     ],
     "limitations": [
-      "The Windows alpha requires a separate REAPER installation.",
-      "Live stem rendering and general automation are still on the roadmap."
+      "Windows only. Requires a separate REAPER installation; tested with REAPER 7.86 and Node.js 20 and 22.",
+      "No effects on the master track, and automation is refused on scaled parameters."
     ],
     "lang": "TypeScript",
     "transport": "stdio",
     "package": {
       "kind": "npm",
       "name": "@sarutobi-sasuke/reaper-mcp",
-      "version": "0.1.0-alpha.6"
+      "version": "1.0.0"
     },
     "registry": "io.github.SarutobiSasuke8/reaper-mcp",
-    "status": "alpha",
+    "status": "beta",
     "license": "MIT",
     "repo": "https://github.com/SarutobiSasuke8/reaper-mcp",
-    "docs": "https://github.com/SarutobiSasuke8/reaper-mcp/blob/main/docs/install-windows.md",
-    "install": "claude mcp add reaper -e \"REAPER_MCP_WORKSPACE=C:/path/to/reaper-workspace\" -- npx -y @sarutobi-sasuke/reaper-mcp@0.1.0-alpha.6",
+    "docs": "https://github.com/SarutobiSasuke8/reaper-mcp/blob/v1.0.0/docs/install-windows.md",
+    "install": "claude mcp add reaper -e \"REAPER_MCP_WORKSPACE=C:/path/to/reaper-workspace\" -- npx -y @sarutobi-sasuke/reaper-mcp@1.0.0",
     "installNote": "Replace the example with an existing Windows folder. The server starts in read-only mode unless you enable writes.",
     "tags": [
       "music",
@@ -687,7 +689,17 @@
       "midi",
       "windows"
     ],
-    "order": 17
+    "order": 17,
+    "reviewedAt": "2026-12-14",
+    "review": {
+      "kind": "runtime",
+      "summary": "Checked the 1.0.0 release on Windows with REAPER 7.86. The npm package, the GitHub release file and the Node 22 archive from the native CI run have the same SHA-256. 240 tests passed, and the native lifecycle, batch and editing checks passed. Listening quality was not judged.",
+      "evidence": [
+        "https://github.com/SarutobiSasuke8/reaper-mcp/releases/tag/v1.0.0",
+        "https://www.npmjs.com/package/@sarutobi-sasuke/reaper-mcp/v/1.0.0",
+        "https://github.com/SarutobiSasuke8/reaper-mcp/actions/runs/49279291192"
+      ]
+    }
   },
   {
     "id": "blender-agent-mcp",
