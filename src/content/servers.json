@@ -417,9 +417,9 @@
   {
     "id": "telegram-personal-proxy",
     "slug": "telegram-personal-proxy",
-    "name": "Unofficial Telegram Personal Proxy",
-    "tagline": "A local MCP tool for Telegram folders, reviewed outreach and follow-up tracking. Private preview in active development.",
-    "summary": "I built this for work spread across Telegram groups and folders. An agent can find the right chats, prepare outreach for review, record send results and surface follow-up candidates. It runs locally and is in daily personal use. The next step is to make the attention queue more accurate and the package easier for someone else to set up.",
+    "name": "MSGHQ",
+    "tagline": "An unofficial local MCP tool for Telegram folders, reviewed outreach and follow-up tracking. Private preview in active development.",
+    "summary": "I built this for work spread across Telegram groups and folders. An agent can find the right chats, prepare outreach for review, record send results and surface follow-up candidates. It runs locally and is in daily personal use. The next step is to make the attention queue more accurate and the package easier for someone else to set up. Previously listed as Telegram Personal Proxy.",
     "highlights": [
       "Folder discovery, scoped conversation reads and message search",
       "Exact recipient and message previews, human approval before sending, and durable delivery receipts",
