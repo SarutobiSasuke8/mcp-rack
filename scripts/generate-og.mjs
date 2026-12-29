@@ -71,7 +71,7 @@ if (existsSync(postsDir)) {
     const fm = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
     const get = (k) => fm.match(new RegExp(`^${k}:\\s*"?(.*?)"?\\s*$`, 'm'))?.[1] ?? '';
     const slug = basename(f).replace(/\.(md|mdx)$/, '');
-    jobs.push(render(`post-${slug}`, { kicker: [get('category'), get('server'), get('version')].filter(Boolean).join(' · ') || 'Post', title: get('title'), subtitle: get('description') }));
+    jobs.push(render(`post-${slug}`, { kicker: [get('category'), servers.find((s) => s.slug === get('server'))?.name ?? get('server'), get('version')].filter(Boolean).join(' · ') || 'Post', title: get('title'), subtitle: get('description') }));
   }
 }
 
