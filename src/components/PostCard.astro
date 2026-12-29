@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import { absolute, href } from '~/lib/site';
 import { formatDate, isoDate, readingTime } from '~/lib/format';
 import PostCover from './PostCover.astro';
@@ -9,6 +9,7 @@ interface Props { post: CollectionEntry<'posts'>; featured?: boolean; journal?: 
 const { post, featured = false, journal = false } = Astro.props;
 const { data } = post;
 const path = `/blog/${post.id}`;
+const serverName = data.server ? (await getEntry('servers', data.server))?.data.name ?? data.server : undefined;
 const Card = journal ? 'article' : 'a';
 const Content = journal ? 'a' : 'div';
 ---
@@ -18,7 +19,7 @@ const Content = journal ? 'a' : 'div';
     {journal && <PostCover post={post} priority={featured} />}
     <p class="post-kicker">
       <span class="post-cat">{data.category}</span>
-      {data.server && <span class="post-server mono">{data.server}{data.version ? ` ${data.version}` : ''}</span>}
+      {serverName && <span class="post-server mono">{serverName}{data.version ? ` ${data.version}` : ''}</span>}
     </p>
     <h3 class="post-title">{data.title}</h3>
     <p class="post-desc">{data.description}</p>
