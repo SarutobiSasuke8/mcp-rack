@@ -47,7 +47,8 @@ export function softwareSchema(server: ServerLike, siteUrl: URL | undefined): Js
     description: server.tagline,
     ...(server.repo ? { codeRepository: server.repo } : {}),
     programmingLanguage: server.lang,
-    license: `https://spdx.org/licenses/${server.license}.html`,
+    // SPDX ids have no spaces. Other licences have no SPDX page to link to.
+    ...(/\s/.test(server.license) ? {} : { license: `https://spdx.org/licenses/${server.license}.html` }),
     author: { '@type': 'Person', name: SITE.owner.name, url: SITE.owner.url },
     url: absolute(`/servers/${server.slug}`, siteUrl),
     keywords: 'MCP server, Model Context Protocol, AI agents',
