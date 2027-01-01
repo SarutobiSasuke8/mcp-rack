@@ -38,9 +38,9 @@ The check runs code from the package on the maker's runner. Use a fresh hosted r
 
 A failed comparison writes a failed receipt and exits 1. An installation or configuration error fails the job before a workflow verdict is available. Link the Actions run, source revision and receipt with your server suggestion. For a durable link after Actions artefacts expire, commit the receipt or attach it to the release. A pass covers the workflows named in that receipt.
 
-## JobScout 0.3.0 proof
+## JobScout 0.3.1 proof
 
-The [Windows receipt](jobscout/receipt.windows.json) records the npm release running with Node 22.22.1 and MCP SDK client 2.2.0. The suite found the expected tools, classified 2 sample jobs, made a briefing with the expected canonical link, and rejected an excessive search limit. All inputs were synthetic. Live job-board connectivity and hosted HTTP use are outside this run.
+The [Windows receipt](jobscout/receipt.windows.json) records the npm release running with Node 22.22.1 and MCP SDK client 2.2.0. The suite found the expected tools, classified 2 sample jobs, made a briefing with the expected canonical link, and rejected an excessive search limit. All inputs were synthetic. The installed 0.3.1 executable was also independently checked for its opt-in MCP Apps resource and unchanged default-disabled behaviour. Live job-board connectivity and hosted HTTP use are outside this receipt.
 
 To reproduce locally, use the same Node version, a checkout of this repository, and the [pinned evaluator](https://github.com/SarutobiSasuke8/mcp-eval-harness/tree/f297c7abe6be7e13402893c5703769c2ed2ab52d). From the Rack checkout run the following, substituting your evaluator checkout path.
 

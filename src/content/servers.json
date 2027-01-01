@@ -56,21 +56,21 @@
       "Deterministic deduplication with provenance on every listing",
       "AI and Web3 taxonomy for the lanes the author actually works in",
       "Listed in the official MCP Registry and published on npm",
-      "GitHub v0.3.1 adds experimental opt-in MCP Apps review (npm availability pending verification)"
+      "Experimental opt-in MCP Apps search review: job cards, provenance, filters and local selection"
     ],
     "lang": "TypeScript",
     "transport": "stdio",
     "package": {
       "kind": "npm",
       "name": "@sarutobi-sasuke/jobscout-mcp",
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     "registry": "io.github.SarutobiSasuke8/jobscout-mcp",
     "status": "beta",
     "license": "Apache-2.0",
     "repo": "https://github.com/SarutobiSasuke8/jobscout-mcp",
     "docs": "https://github.com/SarutobiSasuke8/jobscout-mcp#readme",
-    "install": "claude mcp add jobscout -- npx -y @sarutobi-sasuke/jobscout-mcp@0.3.0",
+    "install": "claude mcp add jobscout -- npx -y @sarutobi-sasuke/jobscout-mcp@0.3.1",
     "tags": [
       "jobs",
       "careers",
@@ -80,10 +80,10 @@
     "reviewedAt": "2027-01-01",
     "review": {
       "kind": "runtime",
-      "summary": "The GitHub 0.3.1 release source passed local stdio and an opted-in We Work Remotely search (three normalized records, provenance present, no provider errors). The optional view passed MCP SDK and sandboxed Chromium checks at 375px and 1280px. The install pin remains the externally verified npm 0.3.0 until the newer package is independently available. Hosted endpoint and named production host certification are not verified.",
+      "summary": "Installed the published npm 0.3.1 package from a fresh cache on Windows. The locked stdio fixture passed all four contracts; published executable also verified the optional MCP Apps resource, with the feature disabled by default. Source validation included an opted-in We Work Remotely search (three records with provenance, no provider errors) and sandboxed Chromium at 375px and 1280px. Hosted endpoint and named production host certification are not verified.",
       "evidence": [
         "https://github.com/SarutobiSasuke8/mcp-rack/blob/main/release-check/jobscout/receipt.windows.json",
-        "https://github.com/SarutobiSasuke8/jobscout-mcp/tree/7870e83bb31f6d7792bd91bdf145c7b15f2b6ae2",
+        "https://github.com/SarutobiSasuke8/jobscout-mcp/tree/eebb4e43a625984197f185e411aa0670f7ff2c52",
         "https://github.com/SarutobiSasuke8/jobscout-mcp/pull/59",
         "https://github.com/SarutobiSasuke8/jobscout-mcp/releases/tag/v0.3.1"
       ]

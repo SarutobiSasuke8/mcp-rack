@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-01T21:24:37.724Z",
+  "checkedAt": "2027-01-01T16:26:25.858Z",
   "package": {
     "name": "@sarutobi-sasuke/jobscout-mcp",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "bin": "jobscout-mcp",
-    "tarball": "https://registry.npmjs.org/@sarutobi-sasuke/jobscout-mcp/-/jobscout-mcp-0.3.0.tgz",
-    "integrity": "sha512-5oIQJBs1e5flz5kezYVCR/wO6Aw4BlWfrrVIgSJstaKSy7XOkL55mEvvGNiaeuuv+Pm4L6MQP6Oyn7S3LLomPg=="
+    "tarball": "https://registry.npmjs.org/@sarutobi-sasuke/jobscout-mcp/-/jobscout-mcp-0.3.1.tgz",
+    "integrity": "sha512-rLMErCMFqksqNb4wGr0bRqg8HpilbTHMIq9WTaCoiusUr/KueqVMgvRHdtTuq5UfDf+XlYKiI0OjliBo3Y/7Rg=="
   },
   "fixtureSha256": "5d730b554fd5160cde61b576fab2d40c93c2964369f719e9fc813c703245c0db",
-  "lockfileSha256": "1fdcd8a4c5326d4dafd132fb7e865bb4324e38540f72cc8fbfe16f32b1753bf7",
+  "lockfileSha256": "661046091f5362c18882bdbdaceb0d5872759547eccb343e681d75e57199cf3e",
   "client": {
     "name": "mcp-eval-harness",
     "revision": "f297c7abe6be7e13402893c5703769c2ed2ab52d",
