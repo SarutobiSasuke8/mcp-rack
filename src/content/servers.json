@@ -55,7 +55,8 @@
       "Several providers behind one normalised record",
       "Deterministic deduplication with provenance on every listing",
       "AI and Web3 taxonomy for the lanes the author actually works in",
-      "Listed in the official MCP Registry and published on npm"
+      "Listed in the official MCP Registry and published on npm",
+      "GitHub v0.3.1 adds experimental opt-in MCP Apps review (npm availability pending verification)"
     ],
     "lang": "TypeScript",
     "transport": "stdio",
@@ -76,13 +77,15 @@
       "search"
     ],
     "order": 2,
-    "reviewedAt": "2026-12-01",
+    "reviewedAt": "2027-01-01",
     "review": {
       "kind": "runtime",
-      "summary": "Installed the npm 0.3.0 release on Windows. The stdio check classified two example jobs, kept the source link in a briefing and rejected an over-limit search. The fixtures ran offline. Live job-board coverage needs a separate check.",
+      "summary": "The GitHub 0.3.1 release source passed local stdio and an opted-in We Work Remotely search (three normalized records, provenance present, no provider errors). The optional view passed MCP SDK and sandboxed Chromium checks at 375px and 1280px. The install pin remains the externally verified npm 0.3.0 until the newer package is independently available. Hosted endpoint and named production host certification are not verified.",
       "evidence": [
         "https://github.com/SarutobiSasuke8/mcp-rack/blob/main/release-check/jobscout/receipt.windows.json",
-        "https://github.com/SarutobiSasuke8/jobscout-mcp/tree/7870e83bb31f6d7792bd91bdf145c7b15f2b6ae2"
+        "https://github.com/SarutobiSasuke8/jobscout-mcp/tree/7870e83bb31f6d7792bd91bdf145c7b15f2b6ae2",
+        "https://github.com/SarutobiSasuke8/jobscout-mcp/pull/59",
+        "https://github.com/SarutobiSasuke8/jobscout-mcp/releases/tag/v0.3.1"
       ]
     },
     "hosted": {
